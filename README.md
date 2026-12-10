@@ -46,7 +46,7 @@ git push -u origin main
 1. In the repository, **Settings > Pages > Source**: choose **GitHub Actions**.
 2. **Settings > Secrets and variables > Actions > Variables**: add
    `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
-3. **Actions > Deploy to GitHub Pages > Run workflow**. Later pushes to `main` deploy automatically.
+3. **Actions > Deploy to GitHub Pages > Run workflow**. Deploys are manual, so run it again after later changes.
 
 To use Vercel instead, import the repository there and add the same two variables.
 
