@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbf6ec;
+  --color-sand: #eadfc8;
+  --color-clay: #ab4e2c;
+  --color-apricot: #f0ab7e;
+  --color-moss: #4f6355;
+  --color-forest: #1e382c;
+  --font-display: var(--font-lora), Georgia, serif;
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-forest);
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center rounded-full px-6 py-3 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply bg-clay text-white hover:brightness-110;
+  }
+  .btn-dark {
+    @apply bg-forest text-cream hover:bg-moss;
+  }
+  .field {
+    @apply w-full rounded-xl border border-sand bg-white px-4 py-2.5 text-sm outline-none focus:border-clay focus:ring-2 focus:ring-clay/30;
+  }
+}
+
+.steam {
+  animation: steam 3.2s ease-in-out infinite;
+  opacity: 0;
+}
+
+@keyframes steam {
+  0% { transform: translateY(10px); opacity: 0; }
+  40% { opacity: 0.7; }
+  100% { transform: translateY(-18px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .steam { animation: none; opacity: 0.5; }
+}
